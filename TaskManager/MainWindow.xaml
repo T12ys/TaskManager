@@ -1,0 +1,49 @@
+﻿<Window x:Class="TaskManagerClone.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task Manager Clone" Height="500" Width="800">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> 
+            <RowDefinition Height="*"/>    
+        </Grid.RowDefinitions>
+        
+        
+
+        
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <TextBox x:Name="SearchBox" Width="200" Margin="0,0,10,0"
+                     TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+        
+        <DataGrid  x:Name="ProcessGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10"
+                   SelectionMode="Single" SelectionUnit="FullRow" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="2*"/>
+                <DataGridTextColumn Header="PID" Binding="{Binding Id}" Width="80"/>
+                <DataGridTextColumn Header="Память" Binding="{Binding Memory}" Width="120"/>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="120"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+
+                <DataGridTemplateColumn Header="Действия" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Меню" Padding="4" HorizontalAlignment="Center">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Убить процесс" Click="KillProcess_Click" CommandParameter="{Binding}"/>
+                                        <MenuItem Header="Установить высокий приоритет" Click="SetHighPriority_Click" CommandParameter="{Binding}"/>
+                                        <MenuItem Header="Установить нормальный приоритет" Click="SetNormalPriority_Click" CommandParameter="{Binding}"/>
+                                        <MenuItem Header="Настроить ядра" Click="CpuAffinityMenu_Click" CommandParameter="{Binding}"/>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
